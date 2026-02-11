@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Will You Be My Valentine?</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+        }
+        
+        html, body {
+            height: 100%;
+            overflow-x: hidden;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            padding: 15px;
+            color: #8a1c3a;
+            touch-action: manipulation;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(186, 28, 64, 0.15);
+            padding: 25px 20px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            border: 5px solid #ffebee;
+            margin: 10px;
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            margin-bottom: 15px;
+            color: #d81b60;
+            text-shadow: 2px 2px 0 #ffebee;
+            line-height: 1.2;
+            padding: 0 10px;
+        }
+        
+        .subtitle {
+            font-size: clamp(1rem, 4vw, 1.2rem);
+            margin-bottom: 30px;
+            color: #880e4f;
+            font-weight: 300;
+            padding: 0 10px;
+            line-height: 1.4;
+        }
+        
+        .balloon-container {
+            position: relative;
+            margin: 20px auto;
+            width: 150px;
+            height: 180px;
+        }
+        
+        .heart-balloon {
+            position: absolute;
+            width: 100px;
+            height: 125px;
+            background: linear-gradient(to bottom, #ff4081, #f50057);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            left: 25px;
+            top: 0;
+            box-shadow: inset -8px -8px 0 rgba(0, 0, 0, 0.07);
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .heart-balloon:before, .heart-balloon:after {
+            content: "";
+            position: absolute;
+            width: 60px;
+            height: 90px;
+            background: linear-gradient(to bottom, #ff4081, #f50057);
+            border-radius: 50px 50px 0 0;
+            top: 0;
+        }
+        
+        .heart-balloon:before {
+            left: -30px;
+            transform: rotate(-45deg);
+            transform-origin: 100% 100%;
+        }
+        
+        .heart-balloon:after {
+            left: 30px;
+            transform: rotate(45deg);
+            transform-origin: 0 100%;
+        }
+        
+        .string {
+            position: absolute;
+            width: 2px;
+            height: 80px;
+            background-color: #ffccd5;
+            top: 125px;
+            left: 50px;
+        }
+        
+        .buttons-container {
+            margin: 30px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+        }
+        
+        .btn {
+            padding: 18px 30px;
+            font-size: clamp(1.2rem, 5vw, 1.5rem);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 280px;
+            min-height: 60px;
+            touch-action: manipulation;
+        }
+        
+        .btn-yes {
+            background: linear-gradient(to right, #4CAF50, #8BC34A);
+            color: white;
+        }
+        
+        .btn-no {
+            background: linear-gradient(to right, #F44336, #EF5350);
+            color: white;
+            position: relative;
+        }
+        
+        .btn-yes:active {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px rgba(76, 175, 80, 0.3);
+            background: linear-gradient(to right, #388E3C, #689F38);
+        }
+        
+        .btn-no:active {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px rgba(244, 67, 54, 0.3);
+            background: linear-gradient(to right, #D32F2F, #E53935);
+        }
+        
+        /* Remove hover effects for mobile, keep for desktop */
+        @media (hover: hover) and (pointer: fine) {
+            .btn-yes:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 15px 20px rgba(76, 175, 80, 0.3);
+                background: linear-gradient(to right, #388E3C, #689F38);
+            }
+            
+            .btn-no:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 15px 20px rgba(244, 67, 54, 0.3);
+                background: linear-gradient(to right, #D32F2F, #E53935);
+            }
+        }
+        
+        .message-container {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #ffebee;
+            border-radius: 15px;
+            display: none;
+            animation: fadeIn 1s ease;
+        }
+        
+        .message-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2rem, 7vw, 2.8rem);
+            color: #d81b60;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+        
+        .message-text {
+            font-size: clamp(1rem, 4vw, 1.2rem);
+            color: #880e4f;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .secret-code {
+            background-color: white;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: clamp(1.1rem, 4vw, 1.5rem);
+            font-weight: 600;
+            color: #d81b60;
+            letter-spacing: 1px;
+            margin: 15px auto;
+            display: inline-block;
+            border: 2px dashed #f48fb1;
+            word-break: break-word;
+            max-width: 100%;
+            overflow-wrap: break-word;
+        }
+        
+        .instruction {
+            font-size: clamp(0.85rem, 3.5vw, 1rem);
+            color: #ad1457;
+            margin-top: 10px;
+            font-style: italic;
+            line-height: 1.4;
+        }
+        
+        /* Floating elements */
+        .floating-element {
+            position: absolute;
+            z-index: 1;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+        
+        .rose {
+            color: #e91e63;
+        }
+        
+        .small-heart {
+            color: #f06292;
+        }
+        
+        /* Optimize floating elements for mobile */
+        @media (max-width: 768px) {
+            .floating-element {
+                opacity: 0.6;
+            }
+            
+            /* Reduce number of floating elements on mobile for performance */
+            .floating-element:nth-child(n+10) {
+                display: none;
+            }
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes floatAround {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(15px, 20px) rotate(90deg);
+            }
+            50% {
+                transform: translate(25px, 10px) rotate(180deg);
+            }
+            75% {
+                transform: translate(5px, 25px) rotate(270deg);
+            }
+            100% {
+                transform: translate(0, 0) rotate(360deg);
+            }
+        }
+        
+        /* Improved responsive design */
+        @media (min-width: 768px) {
+            .container {
+                padding: 40px;
+                border-radius: 25px;
+                border-width: 8px;
+            }
+            
+            .buttons-container {
+                flex-direction: row;
+                justify-content: center;
+                gap: 30px;
+            }
+            
+            .btn {
+                width: auto;
+                min-width: 160px;
+            }
+            
+            .balloon-container {
+                width: 180px;
+                height: 220px;
+            }
+            
+            .heart-balloon {
+                width: 120px;
+                height: 150px;
+                left: 30px;
+            }
+            
+            .string {
+                top: 150px;
+                left: 60px;
+                height: 100px;
+            }
+            
+            .heart-balloon:before, .heart-balloon:after {
+                width: 70px;
+                height: 110px;
+            }
+            
+            .heart-balloon:before {
+                left: -35px;
+            }
+            
+            .heart-balloon:after {
+                left: 35px;
+            }
+        }
+        
+        /* Small mobile devices */
+        @media (max-width: 360px) {
+            .container {
+                padding: 20px 15px;
+                margin: 5px;
+            }
+            
+            .balloon-container {
+                transform: scale(0.9);
+            }
+            
+            .btn {
+                padding: 16px 20px;
+                min-height: 55px;
+            }
+        }
+        
+        /* Prevent text selection on buttons */
+        .btn, .secret-code {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        
+        /* Landscape orientation adjustments */
+        @media (max-height: 600px) and (orientation: landscape) {
+            body {
+                padding: 10px;
+                align-items: flex-start;
+            }
+            
+            .container {
+                margin-top: 10px;
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+            
+            .balloon-container {
+                transform: scale(0.8);
+                margin: 10px auto;
+            }
+            
+            .buttons-container {
+                margin: 15px 0;
+            }
+            
+            h1 {
+                margin-bottom: 10px;
+            }
+            
+            .subtitle {
+                margin-bottom: 15px;
+            }
+        }
+        
+        /* Very small height devices */
+        @media (max-height: 500px) {
+            .balloon-container {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating elements (roses and hearts) -->
+    <div id="floating-elements"></div>
+    
+    <div class="container">
+        <h1>Will You Be My Valentine?</h1>
+        <p class="subtitle">I have a special surprise planned for you on February 14th!</p>
+        
+        <div class="balloon-container">
+            <div class="heart-balloon"></div>
+            <div class="string"></div>
+        </div>
+        
+        <div class="buttons-container">
+            <button class="btn btn-yes" id="yesButton">Yes! 💖</button>
+            <button class="btn btn-no" id="noButton">No</button>
+        </div>
+        
+        <div class="message-container" id="messageContainer">
+            <h2 class="message-title">I knew you would say yes! 💝</h2>
+            <p class="message-text">I'm so excited to celebrate Valentine's Day with you! To get more details about our special date:</p>
+            <div class="secret-code">latern pebble with heart</div>
+            <p class="message-text">Text me these exact words and I'll send you all the details!<br>Get ready for a wonderful surprise! 🎉</p>
+            <p class="instruction">(Make sure you copy the phrase exactly as shown above)</p>
+        </div>
+    </div>
+
+    <script>
+        // Optimized for mobile: create fewer floating elements
+        const floatingContainer = document.getElementById('floating-elements');
+        const elementTypes = ['rose', 'small-heart'];
+        const isMobile = window.innerWidth <= 768;
+        
+        // Adjust number of elements based on device
+        const elementCount = isMobile ? 8 : 15;
+        
+        for (let i = 0; i < elementCount; i++) {
+            const element = document.createElement('div');
+            const type = elementTypes[Math.floor(Math.random() * elementTypes.length)];
+            const size = isMobile ? Math.random() * 20 + 15 : Math.random() * 30 + 20;
+            const delay = Math.random() * 5;
+            const duration = Math.random() * 20 + 20;
+            
+            element.classList.add('floating-element', type);
+            element.innerHTML = type === 'rose' ? '🌹' : '❤️';
+            
+            // Random position
+            const left = Math.random() * 100;
+            const top = Math.random() * 100;
+            
+            element.style.left = `${left}vw`;
+            element.style.top = `${top}vh`;
+            element.style.fontSize = `${size}px`;
+            element.style.animation = `floatAround ${duration}s linear ${delay}s infinite`;
+            
+            floatingContainer.appendChild(element);
+        }
+        
+        // Interactive button functionality - optimized for touch
+        const yesButton = document.getElementById('yesButton');
+        const noButton = document.getElementById('noButton');
+        const messageContainer = document.getElementById('messageContainer');
+        let noButtonMoveTimeout;
+        
+        // Move "No" button on touch or mouseover
+        function setupNoButtonInteraction() {
+            // For touch devices
+            noButton.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                moveNoButton();
+                
+                // Also handle click for compatibility
+                setTimeout(() => {
+                    moveNoButton();
+                }, 100);
+            });
+            
+            // For mouse devices
+            noButton.addEventListener('mouseover', function() {
+                if (window.innerWidth > 768) { // Only on desktop
+                    moveNoButton();
+                }
+            });
+            
+            noButton.addEventListener('click', function(e) {
+                if (window.innerWidth <= 768) { // On mobile, prevent default to avoid double-tap zoom
+                    e.preventDefault();
+                }
+                moveNoButton();
+            });
+        }
+        
+        function moveNoButton() {
+            // Clear any existing timeout
+            if (noButtonMoveTimeout) {
+                clearTimeout(noButtonMoveTimeout);
+            }
+            
+            // Generate random position within the container
+            const container = document.querySelector('.container');
+            const containerRect = container.getBoundingClientRect();
+            const buttonRect = noButton.getBoundingClientRect();
+            
+            // Calculate max positions
+            const maxX = containerRect.width - buttonRect.width - 20;
+            const maxY = containerRect.height - buttonRect.height - 20;
+            
+            // Generate random position
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            // Apply new position with smooth transition
+            noButton.style.transition = 'left 0.3s ease, top 0.3s ease';
+            noButton.style.position = 'absolute';
+            noButton.style.left = `${randomX}px`;
+            noButton.style.top = `${randomY}px`;
+            
+            // Change text sometimes
+            const texts = ['No', 'Are you sure?', 'Maybe?', 'Think again!', 'Really?', 'Try again!'];
+            const randomText = texts[Math.floor(Math.random() * texts.length)];
+            noButton.textContent = randomText;
+            
+            // Reset transition after move
+            noButtonMoveTimeout = setTimeout(() => {
+                noButton.style.transition = '';
+            }, 300);
+        }
+        
+        // Handle "Yes" button click - optimized for touch
+        yesButton.addEventListener('click', function() {
+            // Add visual feedback
+            yesButton.style.transform = 'scale(0.95)';
+            
+            setTimeout(() => {
+                // Hide buttons and show message
+                document.querySelector('.buttons-container').style.display = 'none';
+                messageContainer.style.display = 'block';
+                
+                // Add celebration effect
+                celebrate();
+                
+                // Scroll to message on mobile
+                if (window.innerWidth <= 768) {
+                    messageContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+            }, 200);
+        });
+        
+        // Touch feedback for buttons
+        yesButton.addEventListener('touchstart', function() {
+            this.style.transform = 'scale(0.95)';
+        });
+        
+        yesButton.addEventListener('touchend', function() {
+            setTimeout(() => {
+                this.style.transform = '';
+            }, 200);
+        });
+        
+        // Celebration function - optimized for mobile performance
+        function celebrate() {
+            // Create fewer hearts on mobile
+            const heartCount = isMobile ? 15 : 30;
+            
+            for (let i = 0; i < heartCount; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '💖';
+                    heart.style.position = 'fixed';
+                    heart.style.fontSize = `${Math.random() * 25 + 15}px`;
+                    heart.style.left = `${Math.random() * 100}vw`;
+                    heart.style.top = '100vh';
+                    heart.style.zIndex = '100';
+                    heart.style.pointerEvents = 'none';
+                    heart.style.willChange = 'transform, opacity';
+                    
+                    document.body.appendChild(heart);
+                    
+                    // Use CSS animation for better performance
+                    const animationDuration = Math.random() * 2000 + 2000;
+                    heart.style.animation = `heartFloat ${animationDuration}ms cubic-bezier(0.215, 0.610, 0.355, 1) forwards`;
+                    
+                    // Define the animation
+                    const style = document.createElement('style');
+                    style.textContent = `
+                        @keyframes heartFloat {
+                            0% {
+                                transform: translateY(0) scale(1);
+                                opacity: 1;
+                            }
+                            100% {
+                                transform: translateY(-${window.innerHeight + 100}px) scale(0.5);
+                                opacity: 0;
+                            }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                    
+                    // Remove heart after animation
+                    setTimeout(() => {
+                        if (heart.parentNode) {
+                            heart.remove();
+                        }
+                        if (style.parentNode) {
+                            style.remove();
+                        }
+                    }, animationDuration);
+                }, i * 100);
+            }
+            
+            // Play celebration sound only if not on mobile or if user has interacted
+            if (!isMobile || document.body.classList.contains('user-interacted')) {
+                playCelebrationSound();
+            }
+        }
+        
+        function playCelebrationSound() {
+            if (typeof AudioContext !== 'undefined' || typeof webkitAudioContext !== 'undefined') {
+                try {
+                    // Create audio context only after user interaction
+                    const audioContext = new (AudioContext || webkitAudioContext)();
+                    
+                    // Create a simple beep sound
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    oscillator.frequency.value = 523.25;
+                    oscillator.type = 'sine';
+                    
+                    gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 1);
+                    
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 1);
+                } catch (e) {
+                    // Sound not supported or blocked
+                    console.log("Audio not available");
+                }
+            }
+        }
+        
+        // Initialize interactions
+        setupNoButtonInteraction();
+        
+        // Mark user interaction for audio permission
+        document.addEventListener('touchstart', function() {
+            document.body.classList.add('user-interacted');
+        }, { once: true });
+        
+        document.addEventListener('click', function() {
+            document.body.classList.add('user-interacted');
+        }, { once: true });
+        
+        // Handle orientation change
+        window.addEventListener('orientationchange', function() {
+            // Reset button position on orientation change
+            noButton.style.position = '';
+            noButton.style.left = '';
+            noButton.style.top = '';
+            noButton.style.transition = '';
+        });
+    </script>
+</body>
+</html>
